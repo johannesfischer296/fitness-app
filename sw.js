@@ -1,5 +1,5 @@
-/* Offline-Speicher der Fitness-App. Bei Änderungen an Dateien außer index.html die Version erhöhen. */
-const C='fitness-v1';
+/* Offline-Speicher von Formsache. Bei Änderungen an Dateien außer index.html die Version erhöhen. */
+const C='fitness-v2';
 const ASSETS=['./','index.html','manifest.webmanifest','foods.json','zxing.min.js','apple-touch-icon.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!=='fitness-fonts').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

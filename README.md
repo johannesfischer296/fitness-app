@@ -1,4 +1,4 @@
-# Fitness
+# Formsache
 
 Schlichte Fitness-App für das iPhone: Kalorien und Makros, Training mit Körperfigur, Gewicht und Körperwerte.
 Läuft im Browser, ohne Konto. Alle Daten bleiben auf dem Gerät.

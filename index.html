@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>Fitness</title>
-<meta name="description" content="Kalorien, Training und Körperwerte – einfache Fitness-App, Daten bleiben auf dem Handy.">
+<title>Formsache</title>
+<meta name="description" content="Formsache – Kalorien, Training und Körperwerte. Einfache Fitness-App, Daten bleiben auf dem Handy.">
 <meta name="theme-color" content="#141619">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Fitness">
+<meta name="apple-mobile-web-app-title" content="Formsache">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -210,7 +210,7 @@ a.btn{text-decoration:none}
 <section data-view="essen">
   <header class="board">
     <div class="wrap">
-      <div class="top"><span class="brand" id="brand">Fitness</span><span class="sync" id="today-date"></span></div>
+      <div class="top"><span class="brand" id="brand">Formsache</span><span class="sync" id="today-date"></span></div>
       <div class="top" style="margin-top:8px"><h1 class="dtitle" id="day-title">Heute</h1><label class="dpick" style="margin:0"><span class="sr">Tag wählen</span><input type="date" id="food-day"></label></div>
       <div id="food-ring" class="today"></div>
     </div>
@@ -776,7 +776,7 @@ const dayList=d=>Array.isArray(st.food[d])?st.food[d]:[];
 function dayTotals(d){const es=dayList(d);if(!es.length)return null;
   return es.reduce((a,e)=>({calories:a.calories+N(e.kcal),protein:a.protein+N(e.p),carbs:a.carbs+N(e.c),fat:a.fat+N(e.f),fiber:a.fiber+N(e.fib)}),{calories:0,protein:0,carbs:0,fat:0,fiber:0});}
 function renderEssen(){
-  const nm=String(st.profile.name||'').trim();$('#brand').textContent=nm?'Fitness · '+nm:'Fitness';
+  const nm=String(st.profile.name||'').trim();$('#brand').textContent=nm?'Formsache · '+nm:'Formsache';
   $('#today-date').textContent=new Date(T+'T12:00:00Z').toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
   $('#day-title').textContent=foodDay===T?'Heute':dl(foodDay);
   $('#food-ring').innerHTML=ringHtml(dayTotals(foodDay));
@@ -931,7 +931,7 @@ $('#acc-custom').addEventListener('input',e=>{st.ui.accent=e.target.value;saveUI
 $('#dc-list').addEventListener('input',e=>{const id=e.target.dataset.dcid;if(!id)return;st.ui.dayColors={...(st.ui.dayColors||{}),[id]:e.target.value};saveUI()});
 
 /* Backup */
-async function exportData(){const{body,...keep}=st,name=`fitness-backup-${T}.json`,txt=JSON.stringify({app:'fitness-lite',version:1,exported:new Date().toISOString(),data:keep});
+async function exportData(){const{body,...keep}=st,name=`formsache-backup-${T}.json`,txt=JSON.stringify({app:'fitness-lite',version:1,exported:new Date().toISOString(),data:keep});
   const file=new File([txt],name,{type:'application/json'}),msg=$('#bk-msg');
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});done();return}}catch(e){if(e&&e.name==='AbortError'){msg.textContent='Abgebrochen.';return}}
   try{const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);done()}

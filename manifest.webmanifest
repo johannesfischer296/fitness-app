@@ -1,7 +1,7 @@
 {
-  "name": "Fitness",
-  "short_name": "Fitness",
-  "description": "Kalorien, Training und Körperwerte – Daten bleiben auf dem Handy.",
+  "name": "Formsache",
+  "short_name": "Formsache",
+  "description": "Formsache – Kalorien, Training und Körperwerte. Daten bleiben auf dem Handy.",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
