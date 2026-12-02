@@ -818,7 +818,11 @@ async function fsPost(path,body,token){const h={apikey:FS_KEY,'Content-Type':'ap
   let r;try{r=await fetch(FS_URL+path,{method:'POST',headers:h,body:JSON.stringify(body||{}),signal:ctl.signal})}
   catch(e){const er=new Error('Keine Verbindung zum Server.');er.status=0;throw er}finally{clearTimeout(tm)}
   const tx=await r.text();let j=null;try{j=tx?JSON.parse(tx):null}catch(e){}
-  if(!r.ok){const er=new Error((j&&(j.message||j.msg||j.error_description||j.error))||('Serverfehler '+r.status));er.status=r.status;throw er}
+  if(!r.ok){let m=String((j&&(j.message||j.msg||j.error_description||j.error))||('Serverfehler '+r.status));
+    if(/anonymous sign-ins are disabled/i.test(m))m='Der Freunde-Server nimmt gerade keine Anmeldungen an (anonyme Anmeldung ist in Supabase ausgeschaltet).';
+    else if(/rate limit|too many/i.test(m))m='Zu viele Versuche in kurzer Zeit. Bitte später nochmal probieren.';
+    else if(/could not find the function|schema cache/i.test(m))m='Die Freunde-Datenbank ist noch nicht eingerichtet.';
+    const er=new Error(m);er.status=r.status;throw er}
   return j}
 function fsSess(j){if(!j||!j.access_token||!j.refresh_token)throw new Error('Anmeldung fehlgeschlagen.');
   fsst.session={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:N(j.expires_at)||Math.floor(Date.now()/1000)+(N(j.expires_in)||3600)};fsSave();return fsst.session}
