@@ -201,6 +201,28 @@ a.btn{text-decoration:none}
 .camwrap{position:relative;width:100%;max-width:480px;aspect-ratio:3/4;max-height:65vh;border-radius:18px;overflow:hidden;background:#111;margin-bottom:12px}
 .camwrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .aim{position:absolute;left:10%;right:10%;top:38%;height:24%;border:3px solid var(--sig);border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.35)}
+/* Freunde */
+.fsseg{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 22px}
+.fslist{border-top:1px solid var(--line);margin-top:6px}
+details.fsr{border-top:0;border-bottom:1px solid var(--line);padding:0}
+.fsr>summary{display:grid;grid-template-columns:1.5em minmax(0,7.5em) minmax(0,1fr) auto;gap:10px;align-items:center;min-height:56px;list-style:none}
+.fsr>summary::-webkit-details-marker{display:none}
+.fsrk{font:700 22px "Barlow Condensed",Inter,sans-serif;color:var(--mute)}
+.fsn{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fsr.me .fsn{color:var(--acc)}
+.fsb{height:10px;background:var(--card);border-radius:5px;overflow:hidden}
+.fsb i{display:block;height:100%;background:var(--acc);border-radius:5px}
+.fsp{font:700 26px "Barlow Condensed",Inter,sans-serif;font-variant-numeric:tabular-nums;min-width:2.4em;text-align:right}
+.fsd{padding:2px 0 18px}
+.fsh{font-size:17px;margin:14px 0 6px}
+.fsst .num small{font-size:.55em;color:var(--mute);margin-left:2px;font-weight:600}
+.fsdays{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:72px;margin:14px 0 4px}
+.fsdays::after{content:"";position:absolute;left:0;right:0;bottom:var(--kt);border-top:1px dashed var(--mute);pointer-events:none}
+.fsdays i{display:block;background:var(--fig2);border-radius:4px 4px 0 0}
+.fsdays i.ok{background:var(--acc)}
+.fsdl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;font-size:11px;color:var(--mute);text-align:center}
+.fscode{font:700 44px "Barlow Condensed",Inter,sans-serif;letter-spacing:3px;margin:2px 0 10px}
+.fserr{border-left-color:#e5484d}
 </style>
 </head>
 <body>
@@ -332,6 +354,17 @@ a.btn{text-decoration:none}
   </div>
 </section>
 
+<!-- ============ FREUNDE ============ -->
+<section data-view="freunde" hidden>
+  <header class="board">
+    <div class="wrap">
+      <div class="top"><span class="brand">Freunde</span><span class="sync" id="fs-sub"></span></div>
+      <div id="fs-hero"></div>
+    </div>
+  </header>
+  <div class="wrap band" id="fs-body"></div>
+</section>
+
 <!-- ============ OPTIONEN ============ -->
 <section data-view="optionen" hidden>
   <header class="pagehead"><div class="wrap"><h1>Optionen</h1><p>Profil, Ziele, Farben und Backup</p></div></header>
@@ -388,13 +421,13 @@ a.btn{text-decoration:none}
     </div>
 
     <div class="sect"><h2>Backup</h2>
-      <p class="small muted" style="margin-top:-6px">Alle Daten liegen nur auf diesem Gerät. Mach ab und zu ein Backup – zum Beispiel in die Dateien-App oder iCloud Drive. Damit kannst du auch auf ein neues Handy umziehen.</p>
+      <p class="small muted" style="margin-top:-6px">Alle Daten liegen nur auf diesem Gerät. Mach ab und zu ein Backup – auch bevor du die App vom Home-Bildschirm löschst oder neu hinzufügst. Das Backup enthält auch deine Freunde-Anmeldung. Speicher es zum Beispiel in der Dateien-App oder in iCloud Drive. Damit kannst du auch auf ein neues Handy umziehen.</p>
       <div class="row"><button type="button" class="acc" data-act="export">Backup speichern</button><label class="btn ghost">Backup laden<input type="file" accept="application/json,.json" id="imp-file"></label></div>
       <p id="bk-msg" class="small muted"></p>
       <p class="small muted" id="bk-last"></p>
     </div>
     <div class="sect"><h2>Über die App</h2>
-      <p class="small muted">Die App schickt keine Daten an einen Server. Nur die Online-Suche und der Barcode-Scanner fragen <a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (freie Produktdatenbank, ODbL) nach Nährwerten – Angaben ohne Gewähr. Wird die App vom Home-Bildschirm gelöscht, sind die Daten weg.</p>
+      <p class="small muted">Deine Daten bleiben auf diesem Gerät. Nur wenn du bei „Freunde“ mitmachst, geht deine Wochenübersicht an den Freunde-Server (Supabase, EU). Außerdem fragen die Online-Suche und der Barcode-Scanner fragen <a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (freie Produktdatenbank, ODbL) nach Nährwerten – Angaben ohne Gewähr. Wird die App vom Home-Bildschirm gelöscht, sind die Daten weg.</p>
       <button type="button" class="ghost mini" data-act="wipe" id="wipe-btn">Alle Daten löschen</button>
     </div>
   </div>
@@ -407,10 +440,11 @@ a.btn{text-decoration:none}
   <button type="button" class="ghost" data-act="cam-x" style="color:#f4f3ee;border-color:#555;min-width:10em">Abbrechen</button>
 </div>
 
-<nav class="tabs t4" aria-label="Bereiche">
+<nav class="tabs" aria-label="Bereiche">
   <a href="#essen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 1.5-3 4.5-3 8h3"/></svg>Essen</a>
   <a href="#training"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6v12M3.5 9v6M17.5 6v12M20.5 9v6M6.5 12h11"/></svg>Training</a>
   <a href="#koerper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 6-6"/></svg>Körper</a>
+  <a href="#freunde"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15.5 4.8a3.2 3.2 0 0 1 0 6.4M17.5 14.4c2 .9 3.5 3 3.5 5.6"/></svg>Freunde</a>
   <a href="#optionen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>Optionen</a>
 </nav>
 <script>
@@ -444,7 +478,7 @@ function loadState(s){if(!s||typeof s!=='object')return false;
     plan:{days:Array.isArray(s.plan&&s.plan.days)?s.plan.days:[]},logs:Array.isArray(s.logs)?s.logs:[],food:obj(s.food)||{},foods:Array.isArray(s.foods)?s.foods:[],
     recent:Array.isArray(s.recent)?s.recent:[],weights:Array.isArray(s.weights)?s.weights:[],body:null};return true;}
 try{if(loadState(JSON.parse(localStorage.getItem(KEY)||'null')))fresh=false}catch(e){}
-function persist(){const{body,...keep}=st;try{localStorage.setItem(KEY,JSON.stringify(keep));fresh=false;$('#store-note').innerHTML=''}
+function persist(){const{body,...keep}=st;try{localStorage.setItem(KEY,JSON.stringify(keep));fresh=false;$('#store-note').innerHTML='';try{fsDirty()}catch(x){}}
   catch(e){$('#store-note').innerHTML='<div class="wrap"><div class="note">Speichern auf diesem Gerät hat nicht geklappt. Bitte unter Optionen ein Backup machen.</div></div>'}}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 let BASE=[];
@@ -761,12 +795,207 @@ function onPlan(){renderTraining();renderDayColors();if(draft)renderLog();if(!pe
 function onLogs(){renderHistory();renderTraining();renderKoerper()}
 function saveUI(){applyUI();persist();renderAccent();renderDayColors();renderTraining();renderHistory();drawChart()}
 
+/* ---------- Freunde (Supabase) ---------- */
+/* Öffentliche Zugangsdaten des Freunde-Servers. Der Schlüssel ist der „publishable/anon key“ –
+   er darf im Code stehen; geschützt wird alles durch die Funktionen in supabase/schema.sql. */
+const FS_URL='';
+const FS_KEY='';
+const FSKEY='formsache-friends';
+const APPURL=(()=>{try{return new URL('./',location.href).href}catch(e){return location.href}})();
+let fsst={session:null,me:null,share:{food:true,train:true,weight:false},pushed:{},ov:null,ovAt:0,lost:false};
+try{const s=JSON.parse(localStorage.getItem(FSKEY)||'null');if(s&&typeof s==='object')fsst={...fsst,...s,share:{...fsst.share,...(obj(s.share)||{})},pushed:obj(s.pushed)||{}}}catch(e){}
+let fsErr='',fsMsg='',fsBusy=false,fsWeek='cur',fsArm=null,fsTimer=null,fsAuthP=null;
+const fsOn=()=>/^https?:\/\//.test(FS_URL)&&FS_KEY.length>10;
+function fsSave(){try{localStorage.setItem(FSKEY,JSON.stringify(fsst))}catch(e){}}
+const fsFmt=c=>String(c||'').replace(/^(...)(...)$/,'$1 $2');
+const fsMon=d=>{const wd=new Date(d+'T12:00:00Z').getUTCDay();return add(d,-((wd+6)%7))};
+function fsKW(d){const t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+3-((t.getUTCDay()+6)%7));const j=new Date(Date.UTC(t.getUTCFullYear(),0,4));
+  return 1+Math.round(((t-j)/864e5-3+((j.getUTCDay()+6)%7))/7)}
+
+/* Verbindung: anonyme Anmeldung + Funktionsaufrufe, ohne Zusatzbibliothek */
+async function fsPost(path,body,token){const h={apikey:FS_KEY,'Content-Type':'application/json'};if(token)h.Authorization='Bearer '+token;
+  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),15000);
+  let r;try{r=await fetch(FS_URL+path,{method:'POST',headers:h,body:JSON.stringify(body||{}),signal:ctl.signal})}
+  catch(e){const er=new Error('Keine Verbindung zum Server.');er.status=0;throw er}finally{clearTimeout(tm)}
+  const tx=await r.text();let j=null;try{j=tx?JSON.parse(tx):null}catch(e){}
+  if(!r.ok){const er=new Error((j&&(j.message||j.msg||j.error_description||j.error))||('Serverfehler '+r.status));er.status=r.status;throw er}
+  return j}
+function fsSess(j){if(!j||!j.access_token||!j.refresh_token)throw new Error('Anmeldung fehlgeschlagen.');
+  fsst.session={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:N(j.expires_at)||Math.floor(Date.now()/1000)+(N(j.expires_in)||3600)};fsSave();return fsst.session}
+function fsAuth(force){if(fsAuthP)return fsAuthP;
+  fsAuthP=(async()=>{const s=fsst.session;
+    if(s&&!force&&s.expires_at*1000>Date.now()+60000)return s;
+    if(s&&s.refresh_token){try{return fsSess(await fsPost('/auth/v1/token?grant_type=refresh_token',{refresh_token:s.refresh_token}))}
+      catch(e){if(e.status>=400&&e.status<500){fsst.session=null;fsst.me=null;fsst.ov=null;fsst.lost=true;fsSave();throw new Error('Deine Anmeldung ist abgelaufen. Bitte mach unten neu mit.')}throw e}}
+    if(fsst.me)throw new Error('Anmeldung fehlt. Bitte mach unten neu mit.');
+    return fsSess(await fsPost('/auth/v1/signup',{data:{}}))})().finally(()=>{fsAuthP=null});
+  return fsAuthP}
+async function fsRpc(fn,args){let s=await fsAuth();
+  try{return await fsPost('/rest/v1/rpc/'+fn,args,s.access_token)}
+  catch(e){if(e.status===401){s=await fsAuth(true);return await fsPost('/rest/v1/rpc/'+fn,args,s.access_token)}throw e}}
+
+/* Wochenwerte aus den Daten auf diesem Gerät */
+const fsE1=s=>N(s.kg)*(1+Math.min(N(s.reps),12)/30);   // geschätztes Maximalgewicht (Epley)
+function fsBest(logs){const m={};
+  for(const l of logs)for(const e of l.ex||[]){const k=norm(e.name).trim();if(!k)continue;let b=m[k]||null;
+    for(const s of e.sets||[]){const kg=N(s.kg),r=N(s.reps);if(!(r>0))continue;
+      if(kg>0){const v=fsE1(s);if(!b||b.bw||v>b.v)b={n:String(e.name).trim(),v,kg,reps:r,bw:false}}
+      else if(!b||(b.bw&&r>b.v))b={n:String(e.name).trim(),v:r,kg:0,reps:r,bw:true}}
+    if(b)m[k]=b}
+  return m}
+function fsStreak(){let d=dayList(T).length?T:add(T,-1),n=0;while(n<999&&dayList(d).length){n++;d=add(d,-1)}return n}
+function fsStats(mon,all){const end=add(mon,6),sh=all?{food:true,train:true,weight:true}:fsst.share,kt=N(st.set.kcal),pt=N(st.set.protein),days=[];
+  let inT=0,prot=0,tracked=0,ks=0;
+  for(let i=0;i<7;i++){const d=add(mon,i);if(d>T)break;const t=dayTotals(d);if(!t)continue;tracked++;ks+=t.calories;
+    const ok=kt>0&&Math.abs(t.calories-kt)<=kt*.1,pok=pt>0&&t.protein>=pt*.9;if(ok)inT++;if(pok)prot++;
+    days.push({d,k:Math.round(t.calories),p:Math.round(t.protein),ok:ok?1:0})}
+  const lw=st.logs.filter(l=>l.date>=mon&&l.date<=end),before=st.logs.filter(l=>l.date<mon),now=fsBest(lw),best=fsBest(before),ref=fsBest(before.filter(l=>l.date>=add(mon,-28)));
+  let vol=0,sets=0;for(const l of lw)for(const e of l.ex||[])for(const s of e.sets||[]){if(!(N(s.reps)>0))continue;sets++;vol+=N(s.kg)*N(s.reps)}
+  const prs=[],prog=[];
+  for(const k in now){const a=now[k],b=best[k],c=ref[k];
+    if(b&&b.bw===a.bw&&a.v>b.v+1e-9)prs.push({n:a.n.slice(0,40),kg:r1(a.kg),r:a.reps});
+    if(c&&c.bw===a.bw&&c.v>0)prog.push({n:a.n.slice(0,40),pct:r1((a.v/c.v-1)*100)})}
+  prog.sort((x,y)=>y.pct-x.pct);
+  const pb={k:inT*10,p:prot*5,t:tracked*2,s:Math.min(lw.length,6)*10,r:Math.min(prs.length,5)*10};
+  const data={v:1,pts:pb.k+pb.p+pb.t+pb.s+pb.r,pb};
+  if(sh.food)data.n={days,kt:Math.round(kt),pt:Math.round(pt),inT,prot,tracked,avg:tracked?Math.round(ks/tracked):null,streak:mon===fsMon(T)?fsStreak():null};
+  if(sh.train)data.t={s:lw.length,vol:Math.round(vol),sets,prs:prs.slice(0,5),prog:prog.slice(0,5),avg:prog.length?r1(avg(prog.map(x=>x.pct))):null};
+  if(sh.weight){const ws=a=>{const v=st.weights.filter(w=>w.date>=a&&w.date<=add(a,6)&&N(w.kg)>0).map(w=>N(w.kg));return v.length?avg(v):null};
+    const a=ws(mon),b=ws(add(mon,-7));if(a!=null&&b!=null)data.w={d:r1(a-b)}}
+  return data}
+
+/* Hochladen: nur wenn sich etwas geändert hat */
+function fsDirty(){if(!fsOn()||!fsst.me)return;clearTimeout(fsTimer);fsTimer=setTimeout(()=>fsPush(),8000)}
+async function fsPush(){if(!fsOn()||!fsst.me)return;const cur=fsMon(T),prev=add(cur,-7);
+  for(const w of [cur,prev]){const data=fsStats(w),sig=JSON.stringify(data);if(fsst.pushed[w]===sig)continue;
+    try{await fsRpc('fs_push',{p_week:w,p_data:data});fsst.pushed[w]=sig}catch(e){break}}
+  for(const k of Object.keys(fsst.pushed))if(k<prev)delete fsst.pushed[k];fsSave()}
+async function fsLoad(keep){if(!fsOn()||!fsst.me)return;fsBusy=true;renderFreunde();
+  try{await fsPush();const o=await fsRpc('fs_overview',{});
+    if(o&&o.me){fsst.me=o.me;fsst.ov=o;fsst.ovAt=Date.now();if(!keep)fsErr=''}else{fsst.me=null;fsst.ov=null;fsst.pushed={};fsErr='Dein Freunde-Profil gibt es nicht mehr. Du kannst unten neu mitmachen.'}
+    fsSave()}
+  catch(e){fsErr=e.message||'Laden hat nicht geklappt.'}
+  finally{fsBusy=false;renderFreunde()}}
+function fsOpen(){renderFreunde();if(fsst.me&&!fsBusy&&Date.now()-fsst.ovAt>20000)fsLoad()}
+
+/* Aktionen */
+async function fsDo(fn,ok){fsErr='';fsMsg='';fsBusy=true;renderFreunde();
+  try{const r=await fn();if(ok)fsMsg=ok(r)||''}catch(e){fsErr=e.message||'Das hat nicht geklappt.'}
+  finally{fsBusy=false}
+  if(fsst.me)await fsLoad(true);else renderFreunde()}
+function fsJoin(){const name=String(($('#fs-name')||{}).value||'').trim();
+  if(!name){fsErr='Gib einen Namen ein, unter dem dich deine Freunde sehen.';renderFreunde();return}
+  fsDo(async()=>{const me=await fsRpc('fs_me',{p_name:name});if(!me)throw new Error('Anmeldung fehlgeschlagen.');fsst.me=me;fsst.lost=false;fsst.pushed={};fsSave()},
+    ()=>'Du bist dabei. Teil jetzt deinen Code mit Freunden.')}
+function fsAdd(){const c=String(($('#fs-code')||{}).value||'').trim();
+  if(c.replace(/[^a-z0-9]/gi,'').length!==6){fsErr='Ein Freundes-Code hat 6 Zeichen.';renderFreunde();return}
+  fsDo(()=>fsRpc('fs_add',{p_code:c}),r=>r&&r.status==='accepted'?`Du und ${r.name} seid jetzt Freunde.`:`Anfrage an ${r?r.name:'?'} geschickt. Sobald sie angenommen ist, seht ihr euch.`)}
+async function fsShare(){const c=fsFmt(fsst.me&&fsst.me.code),txt=`Miss dich mit mir in Formsache! Mein Freundes-Code: ${c}\nDie App: ${APPURL}`;
+  try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(txt);fsMsg='Text kopiert – jetzt zum Beispiel in WhatsApp einfügen.'}catch(e){fsMsg='Dein Code: '+c}
+  fsErr='';renderFreunde()}
+
+/* Anzeige */
+const fsFriendStats=(f,w)=>f&&f.stats&&obj(f.stats[w])||null;
+function fsDetail(d,isMe,fo){if(!d)return '<p class="small muted">Für diese Woche noch keine Werte.</p>';const pb=obj(d.pb)||{},n=obj(d.n),t=obj(d.t),out=[];
+  out.push(`<p class="small muted" style="margin:2px 0 10px">Ernährung ${N(pb.k)+N(pb.p)+N(pb.t)} Punkte · Training ${N(pb.s)+N(pb.r)} Punkte</p>`);
+  if(n){const ds=(Array.isArray(n.days)?n.days:[]).filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.d)),kt=N(n.kt),mx=Math.max(kt*1.3,...ds.map(x=>N(x.k)),1),mon=ds.length?fsMon(ds[0].d):null;
+    const cols=[0,1,2,3,4,5,6].map(i=>{const d=mon?add(mon,i):null,x=ds.find(y=>y.d===d);return x?`<i class="${x.ok?'ok':''}" style="height:${Math.max(4,Math.round(N(x.k)/mx*100))}%" title="${esc(f(N(x.k)))} kcal"></i>`:'<i style="height:0"></i>'}).join('');
+    out.push(`<h3 class="fsh">Ernährung</h3><div class="stats fsst">
+      <div><p class="num">${N(n.inT)}<small>/7</small></p><p class="small muted">Tage im Kalorienziel</p></div>
+      <div><p class="num">${n.avg!=null?f(N(n.avg)):'–'}</p><p class="small muted">Ø kcal pro Tag${kt?` (Ziel ${f(kt)})`:''}</p></div>
+      <div><p class="num">${N(n.prot)}<small>/7</small></p><p class="small muted">Tage Eiweißziel${N(n.pt)?` (${f(N(n.pt))} g)`:''}</p></div>
+      <div><p class="num">${n.streak!=null?N(n.streak):N(n.tracked)}</p><p class="small muted">${n.streak!=null?'Tage am Stück eingetragen':'Tage eingetragen'}</p></div></div>
+      ${ds.length?`<div class="fsdays" style="--kt:${kt?Math.round(kt/mx*100):0}%">${cols}</div><div class="fsdl"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div>`:''}`)}
+  else out.push('<p class="small muted">Ernährung wird nicht geteilt.</p>');
+  if(t){const prs=Array.isArray(t.prs)?t.prs:[],pg=Array.isArray(t.prog)?t.prog.filter(x=>N(x.pct)!==0):[];
+    out.push(`<h3 class="fsh">Training</h3><div class="stats fsst">
+      <div><p class="num">${N(t.s)}</p><p class="small muted">Trainings</p></div>
+      <div><p class="num">${N(t.vol)>=1000?f(N(t.vol)/1000,1)+'<small> t</small>':f(N(t.vol))+'<small> kg</small>'}</p><p class="small muted">bewegtes Gewicht</p></div>
+      <div><p class="num">${N(t.sets)}</p><p class="small muted">Sätze</p></div>
+      <div><p class="num">${t.avg!=null?(N(t.avg)>0?'+':'')+f(N(t.avg),1)+'<small> %</small>':'–'}</p><p class="small muted">Ø Steigerung (4 Wochen)</p></div></div>
+      ${prs.length?`<p class="small" style="margin:12px 0 4px;font-weight:600">Neue Bestleistungen</p><ul class="list">${prs.map(p=>`<li><span>${esc(p.n)}</span><span>${N(p.kg)>0?esc(f(N(p.kg),N(p.kg)%1?1:0))+' kg × ':''}${N(p.r)} Wdh.</span></li>`).join('')}</ul>`:''}
+      ${pg.length?`<p class="small" style="margin:12px 0 4px;font-weight:600">Stärkste Steigerung</p><ul class="list">${pg.slice(0,3).map(p=>`<li><span>${esc(p.n)}</span><span>${N(p.pct)>0?'+':''}${esc(f(N(p.pct),1))} %</span></li>`).join('')}</ul>`:''}`)}
+  else out.push('<p class="small muted">Training wird nicht geteilt.</p>');
+  if(d.w&&num(d.w.d))out.push(`<p class="small" style="margin-top:10px">Gewicht zur Vorwoche: <b>${d.w.d>0?'+':''}${esc(f(d.w.d,1))} kg</b></p>`);
+  if(!isMe&&fo){if(fo.updated)out.push(`<p class="small muted" style="margin-top:10px">Zuletzt aktualisiert: ${esc(new Date(fo.updated).toLocaleString('de-DE',{timeZone:TZ,weekday:'short',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}))}</p>`);
+    out.push(`<div class="row" style="margin-top:8px"><button type="button" class="ghost mini" data-act="fs-rm" data-id="${esc(fo.id)}">${fsArm==='rm'+fo.id?'Wirklich entfernen?':'Als Freund entfernen'}</button></div>`)}
+  return out.join('')}
+function renderFreunde(){const hero=$('#fs-hero'),body=$('#fs-body'),sub=$('#fs-sub');if(!hero||!body)return;
+  const open=new Set([...body.querySelectorAll('details[open][data-k]')].map(x=>x.dataset.k));
+  renderFreunde2(hero,body,sub);body.querySelectorAll('details[data-k]').forEach(x=>{if(open.has(x.dataset.k))x.open=true})}
+function renderFreunde2(hero,body,sub){
+  const msg=(fsErr?`<div class="note fserr">${esc(fsErr)}</div>`:'')+(fsMsg?`<div class="note">${esc(fsMsg)}</div>`:'');
+  const head=(t,m)=>`<h1 class="dname" style="--dc:var(--sig)">${t}</h1><p class="tmeta">${m}</p>`;
+  if(!fsOn()){sub.textContent='';hero.innerHTML=head('Bald da','Die Freunde-Funktion wird gerade eingerichtet.');body.innerHTML='';return}
+  if(!fsst.me){sub.textContent='';hero.innerHTML=head('Gemeinsam','Miss dich mit Freunden – Punkte für Ernährung und Training.');
+    body.innerHTML=`${msg}<h2>Mitmachen</h2>
+      <p>Du bekommst einen Freundes-Code. Den schickst du an Freunde, sie tippen ihn in ihrer Formsache ein – und ihr seht euch gegenseitig in der Wochen-Rangliste.</p>
+      <form id="fs-join" class="card"><label>Dein Name für die Rangliste<input id="fs-name" maxlength="30" autocomplete="nickname" value="${esc(st.profile.name||'')}"></label>
+        <div class="row" style="margin-top:12px"><button type="submit" class="acc"${fsBusy?' disabled':''}>${fsBusy?'Moment …':'Mitmachen'}</button></div></form>
+      <p class="small muted">Dafür geht deine Wochenübersicht an den Freunde-Server (Supabase, Rechenzentrum in der EU): Punkte, Tageskalorien und Eiweiß sowie eine Trainings-Zusammenfassung. Einzelne Mahlzeiten, dein Profil und deine Körperwerte bleiben auf dem Handy. Was geteilt wird, kannst du danach einstellen, und du kannst jederzeit austreten – dann wird alles auf dem Server gelöscht.</p>
+      ${fsPoints()}`;return}
+  const ov=fsst.ov||{friends:[]},fr=Array.isArray(ov.friends)?ov.friends:[],acc=fr.filter(x=>x.status==='accepted'),inc=fr.filter(x=>x.status==='pending'&&x.incoming),out=fr.filter(x=>x.status==='pending'&&!x.incoming);
+  const cur=fsMon(T),w=fsWeek==='prev'?add(cur,-7):cur,me=fsStats(w,true);
+  const rows=[{me:true,name:'Du',d:me,pts:N(me.pts)},...acc.map(x=>{const d=fsFriendStats(x,w);return{f:x,name:x.name,d,pts:d?N(d.pts):0}})].sort((a,b)=>b.pts-a.pts||(a.me?-1:b.me?1:0));
+  let rk=0,last=null;rows.forEach((r,i)=>{if(r.pts!==last){rk=i+1;last=r.pts}r.rk=rk});
+  const mx=Math.max(1,...rows.map(r=>r.pts)),mine=rows.find(r=>r.me),left=fsWeek==='prev'?0:6-((new Date(T+'T12:00:00Z').getUTCDay()+6)%7);
+  sub.textContent=`KW ${fsKW(w)}`+(fsBusy?' · lädt …':'');
+  hero.innerHTML=acc.length?head(`Platz ${mine.rk}`,`von ${rows.length} · ${f(mine.pts)} Punkte · ${fsWeek==='prev'?'letzte Woche':left?`noch ${left} ${left===1?'Tag':'Tage'}`:'letzter Tag der Woche'}`)
+    :head('Noch allein',`${f(mine.pts)} Punkte diese Woche · füg unten Freunde per Code hinzu.`);
+  body.innerHTML=`${msg}
+    <div class="seg fsseg" role="group" aria-label="Woche"><button type="button" data-act="fs-week" data-w="cur" aria-pressed="${fsWeek!=='prev'}">Diese Woche</button><button type="button" data-act="fs-week" data-w="prev" aria-pressed="${fsWeek==='prev'}">Letzte Woche</button></div>
+    <h2>Rangliste</h2>
+    <div class="fslist">${rows.map(r=>`<details class="fsr${r.me?' me':''}" data-k="r-${r.me?'me':esc(r.f.id)}"${r.me&&rows.length===1?' open':''}><summary><span class="fsrk">${r.rk}</span><span class="fsn">${esc(r.name)}</span><span class="fsb"><i style="width:${Math.round(r.pts/mx*100)}%"></i></span><span class="fsp">${f(r.pts)}</span></summary><div class="fsd">${fsDetail(r.d,r.me,r.f)}</div></details>`).join('')}</div>
+    ${inc.length?`<h2 style="margin-top:28px">Anfragen</h2><ul class="list">${inc.map(x=>`<li><span><b>${esc(x.name)}</b> möchte mit dir befreundet sein</span><span class="row"><button type="button" class="acc mini" data-act="fs-yes" data-id="${esc(x.id)}">Annehmen</button><button type="button" class="ghost mini" data-act="fs-no" data-id="${esc(x.id)}">Ablehnen</button></span></li>`).join('')}</ul>`:''}
+    <h2 style="margin-top:28px">Freunde hinzufügen</h2>
+    <div class="card"><p class="small muted" style="margin:0">Dein Freundes-Code</p><p class="fscode">${esc(fsFmt(fsst.me.code))}</p>
+      <div class="row"><button type="button" class="acc" data-act="fs-share">Code teilen</button></div>
+      <form id="fs-addf" style="margin-top:16px"><label>Code eines Freundes<input id="fs-code" maxlength="9" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="z. B. K7Q 3MX"></label>
+        <div class="row" style="margin-top:10px"><button type="submit"${fsBusy?' disabled':''}>Hinzufügen</button></div></form></div>
+    ${out.length?`<p class="small muted" style="margin-top:6px">Wartet auf Bestätigung:</p><ul class="list">${out.map(x=>`<li><span>${esc(x.name)}</span><button type="button" class="ghost mini" data-act="fs-rm" data-id="${esc(x.id)}">${fsArm==='rm'+x.id?'Wirklich zurückziehen?':'Zurückziehen'}</button></li>`).join('')}</ul>`:''}
+    <div class="row" style="margin-top:14px"><button type="button" class="ghost mini" data-act="fs-reload"${fsBusy?' disabled':''}>Aktualisieren</button><span class="small muted">${fsst.ovAt?'Stand '+esc(hm(fsst.ovAt)):''}</span></div>
+    ${fsPoints()}
+    <details style="margin-top:12px" data-k="share"><summary>Was deine Freunde sehen</summary>
+      <p class="small muted">Name und Punkte sehen deine Freunde immer.</p>
+      <label class="chk"><input type="checkbox" data-fs-share="food"${fsst.share.food?' checked':''}>Kalorien und Eiweiß (Tageswerte)</label>
+      <label class="chk"><input type="checkbox" data-fs-share="train"${fsst.share.train?' checked':''}>Training (Einheiten, Volumen, Bestleistungen)</label>
+      <label class="chk"><input type="checkbox" data-fs-share="weight"${fsst.share.weight?' checked':''}>Gewichtsveränderung zur Vorwoche</label>
+      <form id="fs-ren" style="margin-top:16px"><label>Dein Name in der Rangliste<input id="fs-newname" maxlength="30" value="${esc(fsst.me.name)}"></label><div class="row" style="margin-top:10px"><button type="submit" class="ghost mini">Namen ändern</button></div></form>
+      <div style="margin-top:18px"><button type="button" class="ghost mini" data-act="fs-leave">${fsArm==='leave'?'Wirklich austreten? Nochmal tippen':'Freunde-Funktion verlassen'}</button>
+      <p class="small muted">Löscht dein Profil, deine Freundschaften und alle geteilten Werte vom Server. Deine Daten auf dem Handy bleiben.</p></div>
+    </details>`}
+function fsPoints(){return `<details style="margin-top:24px" data-k="pts"><summary>So gibt es Punkte</summary><ul class="list small">
+  <li><span>Tag im Kalorienziel (± 10 %)</span><b>10</b></li>
+  <li><span>Tag mit Eiweißziel (mind. 90 %)</span><b>5</b></li>
+  <li><span>Tag mit eingetragenem Essen</span><b>2</b></li>
+  <li><span>Training (bis 6 pro Woche)</span><b>10</b></li>
+  <li><span>Neue Bestleistung (bis 5 pro Woche)</span><b>10</b></li></ul>
+  <p class="small muted">Jeder zählt gegen seine eigenen Ziele aus den Optionen – wer weniger isst, bekommt also nicht mehr Punkte. Eine Bestleistung ist ein neues Höchstgewicht für eine Übung, geschätzt aus Gewicht und Wiederholungen. Die Woche startet montags neu.</p></details>`}
+
+document.addEventListener('submit',e=>{const id=e.target.id;if(!['fs-join','fs-addf','fs-ren'].includes(id))return;e.preventDefault();
+  if(id==='fs-join')fsJoin();else if(id==='fs-addf')fsAdd();
+  else{const n=String($('#fs-newname').value||'').trim();if(!n)return;fsDo(async()=>{fsst.me=await fsRpc('fs_me',{p_name:n});fsSave()},()=>'Name geändert.')}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act^="fs-"]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
+  if(a!=='fs-rm'&&a!=='fs-leave')fsArm=null;
+  if(a==='fs-week'){fsWeek=b.dataset.w;renderFreunde()}
+  else if(a==='fs-share')fsShare();
+  else if(a==='fs-reload'){fsErr='';fsMsg='';fsLoad()}
+  else if(a==='fs-yes')fsDo(()=>fsRpc('fs_answer',{p_other:id,p_accept:true}),()=>'Angenommen.');
+  else if(a==='fs-no')fsDo(()=>fsRpc('fs_answer',{p_other:id,p_accept:false}));
+  else if(a==='fs-rm'){if(fsArm!=='rm'+id){fsArm='rm'+id;renderFreunde();return}fsArm=null;fsDo(()=>fsRpc('fs_remove',{p_other:id}))}
+  else if(a==='fs-leave'){if(fsArm!=='leave'){fsArm='leave';renderFreunde();return}fsArm=null;
+    fsDo(async()=>{await fsRpc('fs_leave',{});fsst={...fsst,session:null,me:null,ov:null,ovAt:0,pushed:{}};fsSave()},()=>'Du bist ausgetreten. Auf dem Server ist nichts mehr von dir gespeichert.')}});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.fsShare;if(!k)return;fsst.share[k]=!!e.target.checked;fsSave();fsDirty()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&location.hash==='#freunde')fsOpen()});
+if(fsOn()&&fsst.me)setTimeout(()=>fsPush(),3000);
+
 /* ---------- Routing ---------- */
-const TABS=['essen','training','koerper','optionen'];
+const TABS=['essen','training','koerper','freunde','optionen'];
 function route(){const h=location.hash.slice(1),t=TABS.includes(h)?h:'essen';
   document.querySelectorAll('[data-view]').forEach(v=>v.hidden=v.dataset.view!==t);
   document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+t?'page':'false'));
-  if(t==='koerper')drawChart();}
+  if(t==='koerper')drawChart();if(t==='freunde')fsOpen();}
 addEventListener('hashchange',()=>{route();try{scrollTo(0,0)}catch(e){}});
 
 /* ---------- Essen ---------- */
@@ -931,15 +1160,15 @@ $('#acc-custom').addEventListener('input',e=>{st.ui.accent=e.target.value;saveUI
 $('#dc-list').addEventListener('input',e=>{const id=e.target.dataset.dcid;if(!id)return;st.ui.dayColors={...(st.ui.dayColors||{}),[id]:e.target.value};saveUI()});
 
 /* Backup */
-async function exportData(){const{body,...keep}=st,name=`formsache-backup-${T}.json`,txt=JSON.stringify({app:'fitness-lite',version:1,exported:new Date().toISOString(),data:keep});
+async function exportData(){const{body,...keep}=st,name=`formsache-backup-${T}.json`,txt=JSON.stringify({app:'fitness-lite',version:1,exported:new Date().toISOString(),data:keep,friends:fsst.me&&fsst.session?{session:fsst.session,me:fsst.me,share:fsst.share}:null});
   const file=new File([txt],name,{type:'application/json'}),msg=$('#bk-msg');
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});done();return}}catch(e){if(e&&e.name==='AbortError'){msg.textContent='Abgebrochen.';return}}
   try{const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);done()}
   catch(e){msg.textContent='Backup ließ sich nicht speichern.'}
   function done(){st.lastBackup=T;persist();msg.textContent='Backup erstellt: '+name;fillOptions()}}
-let impData=null;
+let impData=null,impFs=null;
 async function importFile(file){const msg=$('#bk-msg');try{const j=JSON.parse(await file.text()),d=j&&j.data;
-    if(!d||typeof d!=='object'||!('plan' in d||'food' in d||'weights' in d))throw 0;impData=d;
+    if(!d||typeof d!=='object'||!('plan' in d||'food' in d||'weights' in d))throw 0;impData=d;impFs=obj(j.friends);
     msg.innerHTML=`Backup vom ${esc(String(j.exported||'').slice(0,10)||'?')} gefunden. Es ersetzt alle Daten auf diesem Gerät. <button type="button" class="acc mini" data-act="imp-go">Jetzt laden</button>`}
   catch(e){impData=null;msg.textContent='Das ist keine gültige Backup-Datei.'}}
 
@@ -967,7 +1196,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='theme'){st.ui.theme=b.dataset.t;saveUI()}
   else if(a==='dc-reset'){st.ui.dayColors={};saveUI()}
   else if(a==='export')exportData();
-  else if(a==='imp-go'){if(!impData)return;loadState(impData);impData=null;persist();try{localStorage.removeItem('fit-draft')}catch(x){}draft=null;curDay=null;pe=null;peDirty=false;applyUI();renderAll();$('#bk-msg').textContent='Backup geladen.'}
+  else if(a==='imp-go'){if(!impData)return;loadState(impData);impData=null;if(impFs&&!fsst.me&&obj(impFs.session)&&obj(impFs.me)){fsst={...fsst,session:impFs.session,me:impFs.me,share:{...fsst.share,...(obj(impFs.share)||{})},pushed:{},lost:false};fsSave()}impFs=null;persist();try{localStorage.removeItem('fit-draft')}catch(x){}draft=null;curDay=null;pe=null;peDirty=false;applyUI();renderAll();$('#bk-msg').textContent='Backup geladen.'}
   else if(a==='wipe'){if(!wipeArm){wipeArm=true;b.textContent='Wirklich alles löschen? Nochmal tippen';return}
     try{localStorage.removeItem(KEY);localStorage.removeItem('fit-draft')}catch(x){}location.reload()}
   else if(a==='tpl'){if((st.plan.days||[]).length)return;db.doc('app/plan').set({days:template()})}
