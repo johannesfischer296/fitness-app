@@ -20,3 +20,6 @@ Diese Regeln gelten für alle, die an dieser App weiterbauen – auch für ander
 
 ## Daten
 - App-Daten: `localStorage` `fitlite-v1`. Freunde-Anmeldung: `formsache-friends` (ist im Backup enthalten).
+- Nach jeder Änderung an `app.js` in `index.html` den Wert hinter `app.js?v=` ändern (z. B. die ersten 8 Zeichen des SHA-256 von `app.js`), damit Browser nicht eine alte `app.js` mit neuer `index.html` mischen.
+- Texte aus Speicher, Backup, Freunde-Server, Open Food Facts oder KI-Antworten **auch in Attributen** (`data-tip`, `title`, `style`) nur über `esc()` einsetzen.
+- Schrift Manrope liegt lokal in `fonts/` (keine Google-Server). Kontrast: Text auf farbigen Flächen über `onC()` wählen, nicht fest `#fff`.

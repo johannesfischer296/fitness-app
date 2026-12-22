@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://gtfrxusbbrbuhtynvefo.supabase.co https://world.openfoodfacts.org https://api.anthropic.com https://openrouter.ai; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://gtfrxusbbrbuhtynvefo.supabase.co https://world.openfoodfacts.org https://*.openfoodfacts.org https://api.anthropic.com https://openrouter.ai; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Formsache</title>
 <meta name="description" content="Formsache – Kalorien, Training und Körperwerte. Einfache Fitness-App, Daten bleiben auf dem Handy.">
@@ -14,9 +14,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="icon" type="image/png" href="icon-192.png?v=3">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta name="referrer" content="no-referrer">
+<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/manrope.woff2) format('woff2')}
 /* VOICE: knapp und sportlich, wie ein Trainingslogbuch
    IDEA: die Anzeigetafel im Gym – große Zahlen auf Eisenschwarz, Kreideweiß, eine Signalfarbe
    PICTURE: Kalorienring mit Makros (Essen), Körperfigur mit den Muskeln des Tages (Training), Gewichtskurve (Auswertung)
@@ -110,7 +111,7 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:10px}label in
 /* Training */
 .th{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:8px}
 @media(min-width:640px){.th{grid-template-columns:minmax(0,1fr) minmax(0,280px);align-items:center;gap:28px}}
-.kick{font-size:14px;font-weight:600;color:var(--dc);margin:0 0 6px}
+.kick{font-size:14px;font-weight:600;color:light-dark(color-mix(in srgb,var(--dc) 58%,#000),var(--dc));margin:0 0 6px}
 .dname{font-size:clamp(40px,11vw,62px);border-left:8px solid var(--dc);padding-left:12px}
 .tmeta{color:var(--chalk2);margin:8px 0 12px;font-size:14px}
 .bodyfig{width:100%;max-width:250px;height:auto;display:block;margin:0 auto}
@@ -125,7 +126,7 @@ button.dcard{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;alig
 button.dcard[aria-pressed=true]{border-color:var(--dc)}
 button.dcard svg{width:62px;height:auto;display:block}
 button.dcard h3{font-size:22px;margin:0 0 2px}.dcard .meta{font-size:13px;color:var(--mute);margin:0 0 6px}
-.rec{font-size:12px;font-weight:600;color:var(--dc);margin-left:6px;font-family:Inter}
+.rec{font-size:12px;font-weight:600;color:light-dark(color-mix(in srgb,var(--dc) 58%,#000),var(--dc));margin-left:6px;font-family:Inter}
 .loghead{background:var(--dc);color:var(--ondc);border-radius:14px;padding:12px 14px;margin:0 0 6px}
 .loghead h2{margin:0;font-size:30px}.loghead p{margin:2px 0 0;font-size:14px}
 .lp{height:7px;background:rgba(0,0,0,.22);border-radius:4px;margin-top:8px;overflow:hidden}.lp i{display:block;height:100%;background:var(--ondc);border-radius:4px;transition:width .3s}
@@ -135,7 +136,7 @@ button.dcard h3{font-size:22px;margin:0 0 2px}.dcard .meta{font-size:13px;color:
 .set{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin-top:8px}
 .set span{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--card);color:var(--mute);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
 .set.done span{background:var(--dc);color:var(--ondc)}
-.tip{font-size:14px;color:var(--acc);font-weight:600;margin-top:6px}
+.tip{font-size:14px;color:color-mix(in srgb,var(--acc) 78%,var(--ink));font-weight:600;margin-top:6px}
 .cdot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;flex:none}
 .pday{background:var(--card);border-radius:12px;padding:10px;margin:12px 0}
 .pdh{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px;align-items:center}.pdh input{font-weight:600}
@@ -166,7 +167,7 @@ details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;fo
 .res{list-style:none;margin:6px 0 0;padding:0;max-height:360px;overflow:auto}
 .res li button{width:100%;text-align:left;background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--line);border-radius:0;display:flex;justify-content:space-between;gap:10px;font-weight:500;padding:8px 2px;min-height:48px;font-size:15px}
 .res li button span:last-child{color:var(--mute);font-size:13px;white-space:nowrap;font-weight:400}
-.tag{font-size:11px;font-weight:600;color:var(--acc);margin-left:6px}
+.tag{font-size:11px;font-weight:600;color:color-mix(in srgb,var(--acc) 78%,var(--ink));margin-left:6px}
 .amount{background:var(--card);border-radius:12px;padding:12px;margin-top:12px}
 .cart li .x{background:transparent;color:var(--mute);border:0;min-height:36px;padding:0 8px}
 /* Einstellungen */
@@ -259,7 +260,7 @@ details{border-top-color:var(--line)}
 /* Neue Bausteine */
 .xh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px}
 .xh h3{margin:0;font-size:16px;font-weight:600;letter-spacing:0}
-.xpill{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);white-space:nowrap}
+.xpill{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:color-mix(in srgb,var(--acc) 76%,var(--ink));white-space:nowrap}
 .xg{display:flex;align-items:center;gap:12px;min-height:46px;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink);margin:0}
 .xg:last-of-type{border-bottom:0}
 .xg input{width:22px;height:22px;min-height:0;margin:0;flex:none;accent-color:var(--acc)}
@@ -296,7 +297,7 @@ details{border-top-color:var(--line)}
 .xh h3{font-size:14px;font-weight:500}
 button,.btn{min-height:42px;border-radius:999px;font-weight:600}
 button.ic{border-radius:12px}
-:root:not([data-style=glass]):not([data-style=color]):not([data-style=night]){--mute:light-dark(#6b6a66,#a3a19c)}
+:root:not([data-style=glass]):not([data-style=color]):not([data-style=night]){--mute:light-dark(#5f5e5a,#a3a19c)}
 /* Glas + Farbe (Foto, Milchglas) */
 :root:is([data-style=glass],[data-style=color]){--bg:#0f1115;--ink:#fff;--mute:rgba(255,255,255,.8);--line:rgba(255,255,255,.18);--card:rgba(20,23,26,.36);--fig:rgba(255,255,255,.18);--fig2:rgba(255,255,255,.34);--shc:transparent;--shc2:transparent;--sig:#fff;--cp:#fff;--cc:#fff;--cf:#fff;--h1:rgba(255,255,255,.4);--h2:rgba(255,255,255,.7);--h3:var(--acc);--c-sleep:#fff;--c-hrv:#fff;--c-hr:rgba(255,255,255,.6);--c-str:#fff;--c-run:#fff;--c-rd:var(--acc);background:#0b0d10}
 :is([data-style=glass],[data-style=color]) body{background:transparent}
@@ -308,7 +309,7 @@ button.ic{border-radius:12px}
 :is([data-style=glass],[data-style=color]) ::placeholder{color:rgba(255,255,255,.6)}
 :is([data-style=glass],[data-style=color]) .tabs{background:rgba(20,23,26,.5);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-color:rgba(255,255,255,.18)}
 :is([data-style=glass],[data-style=color]) .savebar{background:rgba(20,23,26,.6);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
-:is([data-style=glass],[data-style=color]) :is(button,.btn):not(.ghost):not(.ic):not(.s27t):not(.s27f):not(.s27c):not(.dcard):not([data-act="acc"]){background:#fff;border-color:#fff;color:#161616}
+:is([data-style=glass],[data-style=color]) :is(button,.btn):not(.ghost):not(.ic):not(.s27t):not(.s27f):not(.s27c):not(.dcard):not([data-act="acc"]):not(.res button):not([aria-pressed=false]){background:#fff;border-color:#fff;color:#161616}
 :is([data-style=glass],[data-style=color]) button.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3);color:#fff}
 :is([data-style=glass],[data-style=color]) .xsl i{background:#fff}:is([data-style=glass],[data-style=color]) .xsl i.lo{background:rgba(255,255,255,.4)}
 /* Farbe: eine feste Farbe je Messwert */
@@ -334,6 +335,7 @@ button.ic{border-radius:12px}
 [data-style=editorial] :is(input,select,textarea){border-radius:6px;background:transparent}
 [data-style=editorial] :is(.xsl i,.bar .t,.bar .t i,.xrow .t,.xrow .t i,.wt,.wt i,.m5bar i,.m5vb i){border-radius:1px}
 [data-style=editorial] .tabs{background:var(--bg);border-top:2px solid var(--acc);-webkit-backdrop-filter:none;backdrop-filter:none}
+@media (max-width:899px){[data-style=editorial] .tabs a[aria-current=page]{color:color-mix(in srgb,var(--acc) 78%,var(--ink))}}
 /* Kinetik */
 :root[data-style=kinetic]{--bg:light-dark(#fff,#0a0a0a);--ink:light-dark(#0a0a0a,#fafafa);--mute:light-dark(#4a4a47,#b8b8b4);--line:light-dark(#d4d4d0,#3a3a37);--card:light-dark(#f3f3f1,#161615);--fig:light-dark(#e4e4e0,#262624);--fig2:light-dark(#c4c4bf,#484844);--shc:transparent;--shc2:transparent;--lw:3}
 [data-style=kinetic] :is(.today,.th,.sheet,.card,.xcard,.stats,.note){background:var(--card);border:1.5px solid var(--line);box-shadow:none;border-radius:10px}
@@ -715,7 +717,7 @@ svg[data-m5x] circle.m5on{r:5;stroke:var(--card);stroke-width:2}
     </div>
 
     <div class="sect"><h2>Backup</h2>
-      <p class="small muted" style="margin-top:-6px">Alle Daten liegen nur auf diesem Gerät. Mach ab und zu ein Backup – auch bevor du die App vom Home-Bildschirm löschst oder neu hinzufügst. Das Backup enthält auch deine Freunde-Anmeldung. Speicher es zum Beispiel in der Dateien-App oder in iCloud Drive. Damit kannst du auch auf ein neues Handy umziehen.</p>
+      <p class="small muted" style="margin-top:-6px">Alle Daten liegen nur auf diesem Gerät. Mach ab und zu ein Backup – auch bevor du die App vom Home-Bildschirm löschst oder neu hinzufügst. Das Backup enthält auch deine Freunde-Anmeldung, gib die Datei deshalb nicht weiter. Speicher es zum Beispiel in der Dateien-App oder in iCloud Drive. Damit kannst du auch auf ein neues Handy umziehen.</p>
       <div class="row"><button type="button" class="acc" data-act="export">Backup speichern</button><label class="btn ghost">Backup laden<input type="file" accept="application/json,.json" id="imp-file"></label></div>
       <p id="bk-msg" class="small muted"></p>
       <p class="small muted" id="bk-last"></p>
@@ -742,6 +744,6 @@ svg[data-m5x] circle.m5on{r:5;stroke:var(--card);stroke-width:2}
   <a href="#optionen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>Optionen</a>
 </nav>
 <!-- Das JavaScript liegt in app.js. Wegen der Sicherheitsrichtlinie (Content-Security-Policy) keine Inline-Skripte und keine on…="…"-Attribute verwenden. -->
-<script src="app.js"></script>
+<script src="app.js?v=95a23ca6"></script>
 </body>
 </html>

@@ -13,3 +13,5 @@ Nährwerte von Produkten: [Open Food Facts](https://world.openfoodfacts.org) (OD
 **KI-Foto:** Unter Essen → „Foto (KI)“ schätzt eine KI aus einem Foto Lebensmittel, Mengen und Nährwerte. Jede Person nutzt dafür ihre eigene KI: einen eigenen API-Schlüssel (Claude oder OpenRouter), der nur auf dem Gerät bleibt, oder ohne Schlüssel über die eigene KI-App (Antwort einfügen).
 
 **Für Entwickler:** Das JavaScript liegt in `app.js`, `index.html` hat eine Content-Security-Policy. Regeln siehe [`CLAUDE.md`](CLAUDE.md).
+
+Schrift: Manrope (SIL Open Font License, siehe [`fonts/OFL.txt`](fonts/OFL.txt)), liegt im Repository – es werden keine Google-Server angefragt.

@@ -64,7 +64,8 @@ set search_path = ''
 as $$
 declare
   v_uid  uuid := auth.uid();
-  v_name text := left(btrim(regexp_replace(coalesce(p_name, ''), '\s+', ' ', 'g')), 30);
+  -- Steuerzeichen entfernen, Leerraum zusammenfassen, höchstens 30 Zeichen
+  v_name text := left(btrim(regexp_replace(regexp_replace(coalesce(p_name, ''), '[[:cntrl:]]', '', 'g'), '\s+', ' ', 'g')), 30);
   r      public.profiles;
 begin
   if v_uid is null then raise exception 'Nicht angemeldet.'; end if;
@@ -184,6 +185,10 @@ begin
   if p_week is null or extract(isodow from p_week) <> 1
      or p_week < current_date - 21 or p_week > current_date + 7 then
     raise exception 'Ungültige Woche.';
+  end if;
+  -- Schutz: nur ein Objekt, höchstens 16.000 Zeichen (normal sind ca. 400–1.200)
+  if p_data is not null and (jsonb_typeof(p_data) <> 'object' or length(p_data::text) > 16000) then
+    raise exception 'Zu viele Daten.';
   end if;
 
   insert into public.week_stats (user_id, week, data, updated_at)
