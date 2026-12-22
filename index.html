@@ -1953,9 +1953,13 @@ document.addEventListener('pointerleave',()=>{m5Hide();m5Uncross()});
 addEventListener('scroll',()=>{m5Hide()},{passive:true});
 /* Einblenden beim Seitenwechsel: Karten nacheinander, Zahlen zählen hoch, Ringe laufen, Linien zeichnen, Balken wachsen */
 const m5Fmt=(v,dec)=>v.toLocaleString('de-DE',{minimumFractionDigits:dec,maximumFractionDigits:dec});
-function m5Count(el){const tn=[...el.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(!tn)return;const m=tn.textContent.match(/^(\s*)([−-]?)(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?(.*)$/s);if(!m)return;
+const M5_CT=new WeakMap();   /* laufende Zähl-Animationen je Textknoten */
+function m5Count(el){const tn=[...el.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(!tn)return;
+  const pr=M5_CT.get(tn);if(pr){cancelAnimationFrame(pr.raf);if(tn.textContent===pr.last)tn.textContent=pr.orig;M5_CT.delete(tn)}   /* zweiter Start: erst den echten Wert zurückholen */
+  const m=tn.textContent.match(/^(\s*)([−-]?)(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?(.*)$/s);if(!m)return;
   const dec=m[4]?m[4].length:0,v=Number(m[3].replace(/\./g,'')+(dec?'.'+m[4]:'')),orig=tn.textContent;if(!(v>0))return;const t0=performance.now(),D=700;
-  const step=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);tn.textContent=m[1]+m[2]+m5Fmt(v*e,dec)+m[5];if(k<1)requestAnimationFrame(step);else tn.textContent=orig};requestAnimationFrame(step)}
+  const rec={orig,last:orig,raf:0};M5_CT.set(tn,rec);
+  const step=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);if(k<1){rec.last=m[1]+m[2]+m5Fmt(v*e,dec)+m[5];tn.textContent=rec.last;rec.raf=requestAnimationFrame(step)}else{tn.textContent=orig;M5_CT.delete(tn)}};rec.raf=requestAnimationFrame(step)}
 function m5Grow(root){if(M5_RM.matches||!root)return;const ease='cubic-bezier(.2,.7,.2,1)';
   root.querySelectorAll('.big,.num,.m5n,.ring b,.ring strong').forEach(m5Count);
   root.querySelectorAll('circle.rp,circle.m5ring').forEach(c=>{const d=c.getAttribute('stroke-dasharray');if(!d)return;const [a,b]=d.split(/[ ,]+/).map(Number);if(!(b>0))return;c.animate([{strokeDasharray:`0 ${b}`},{strokeDasharray:`${a} ${b}`}],{duration:900,easing:ease})});
