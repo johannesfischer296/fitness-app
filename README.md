@@ -9,3 +9,7 @@ Ausnahme: Wer im Reiter „Freunde“ mitmacht, teilt seine Wochenübersicht (Pu
 https://johannesfischer296.github.io/fitness-app/
 
 Nährwerte von Produkten: [Open Food Facts](https://world.openfoodfacts.org) (ODbL), ohne Gewähr.
+
+**KI-Foto:** Unter Essen → „Foto (KI)“ schätzt eine KI aus einem Foto Lebensmittel, Mengen und Nährwerte. Jede Person nutzt dafür ihre eigene KI: einen eigenen API-Schlüssel (Claude oder OpenRouter), der nur auf dem Gerät bleibt, oder ohne Schlüssel über die eigene KI-App (Antwort einfügen).
+
+**Für Entwickler:** Das JavaScript liegt in `app.js`, `index.html` hat eine Content-Security-Policy. Regeln siehe [`CLAUDE.md`](CLAUDE.md).
